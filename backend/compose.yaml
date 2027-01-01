@@ -1,0 +1,41 @@
+services:
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - glowbook-mongodb:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SERVER_PORT: 8081
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/glowbook}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET to a Base64-encoded random key of at least 32 bytes}
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+      GLOWBOOK_MAIL_FROM: ${GLOWBOOK_MAIL_FROM:-}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      GLOWBOOK_AI_ENDPOINT: ${GLOWBOOK_AI_ENDPOINT:-https://api.openai.com/v1}
+      GLOWBOOK_AI_API_KEY: ${GLOWBOOK_AI_API_KEY:-}
+      GLOWBOOK_AI_MODEL: ${GLOWBOOK_AI_MODEL:-}
+    ports:
+      - "${SERVER_PORT:-8081}:8081"
+
+volumes:
+  glowbook-mongodb:

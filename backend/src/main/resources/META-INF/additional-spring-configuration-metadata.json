@@ -1,0 +1,79 @@
+{
+  "properties": [
+    {
+      "name": "glowbook.security.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Base64-encoded HMAC key with at least 32 bytes."
+    },
+    {
+      "name": "glowbook.security.jwt.issuer",
+      "type": "java.lang.String",
+      "description": "Issuer claim used for access tokens."
+    },
+    {
+      "name": "glowbook.security.jwt.access-token-ttl",
+      "type": "java.time.Duration",
+      "description": "Lifetime of access tokens."
+    },
+    {
+      "name": "glowbook.security.jwt.refresh-token-ttl",
+      "type": "java.time.Duration",
+      "description": "Lifetime of refresh tokens."
+    },
+    {
+      "name": "glowbook.security.verification.token-ttl",
+      "type": "java.time.Duration",
+      "description": "Lifetime of email verification tokens."
+    },
+    {
+      "name": "glowbook.security.verification.resend-cooldown",
+      "type": "java.time.Duration",
+      "description": "Minimum interval between verification email requests."
+    },
+    {
+      "name": "glowbook.security.password-reset.token-ttl",
+      "type": "java.time.Duration",
+      "description": "Lifetime of password reset tokens."
+    },
+    {
+      "name": "glowbook.mail.from",
+      "type": "java.lang.String",
+      "description": "From address used for application email."
+    },
+    {
+      "name": "glowbook.payment.razorpay.base-url",
+      "type": "java.lang.String",
+      "description": "Razorpay API base URL."
+    },
+    {
+      "name": "glowbook.payment.razorpay.key-id",
+      "type": "java.lang.String",
+      "description": "Razorpay API key identifier."
+    },
+    {
+      "name": "glowbook.payment.razorpay.key-secret",
+      "type": "java.lang.String",
+      "description": "Razorpay API key secret."
+    },
+    {
+      "name": "glowbook.payment.razorpay.webhook-secret",
+      "type": "java.lang.String",
+      "description": "Secret used to verify Razorpay webhook signatures."
+    },
+    {
+      "name": "glowbook.ai.endpoint",
+      "type": "java.lang.String",
+      "description": "OpenAI-compatible API base URL."
+    },
+    {
+      "name": "glowbook.ai.api-key",
+      "type": "java.lang.String",
+      "description": "API key for the configured AI provider."
+    },
+    {
+      "name": "glowbook.ai.model",
+      "type": "java.lang.String",
+      "description": "Model name used by the configured AI provider."
+    }
+  ]
+}
